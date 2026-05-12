@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Notes App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="logo-badge"><i class="ti ti-rocket"></i></div>
+            <h1>DevOps Notes</h1>
+            <span class="live-badge">● live</span>
+        </div>
+
+        <div class="input-section">
+            <div class="input-row">
+                <div class="field-wrap">
+                    <label>Title</label>
+                    <input id="title" placeholder="ex: CI/CD pipeline" />
+                </div>
+                <div class="field-wrap">
+                    <label>Content</label>
+                    <input id="content" placeholder="ex: Configure GitHub Actions..." />
+                </div>
+                <button class="add-btn" onclick="addNote()">
+                    <i class="ti ti-plus"></i> Add note
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat"><strong id="count">0</strong> notes</div>
+            <div class="stat" id="last-stat" style="display:none;">
+                <strong id="last-title">—</strong> last added
+            </div>
+        </div>
+
+        <div class="search-wrap">
+            <i class="ti ti-search"></i>
+            <input id="search" placeholder="Search notes..." oninput="renderNotes()" />
+        </div>
+
+        <div class="notes-list" id="list"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
